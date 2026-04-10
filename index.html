@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08131c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Worm Arena</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Browser .io Style Arena</p>
+        <h1>Worm Arena</h1>
+        <p class="subtitle">
+          ล่ากินอาหารในสนามใหญ่ หลบหนอนบอทหลายตัว และเอาตัวรอดให้นานพอจะเป็นตัวที่ยาวที่สุดในแมตช์
+        </p>
+        <div class="hero-pills">
+          <span class="pill">6 AI Worms</span>
+          <span class="pill">Large Map + Camera</span>
+          <span class="pill">Swipe Friendly</span>
+        </div>
+      </div>
+
+      <div class="hud-card">
+        <div class="stat">
+          <span class="label">Score</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="stat">
+          <span class="label">Best</span>
+          <strong id="best-score">0</strong>
+        </div>
+        <div class="stat">
+          <span class="label">Length</span>
+          <strong id="length">4</strong>
+        </div>
+        <div class="stat">
+          <span class="label">Rank</span>
+          <strong id="rank">1/7</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="game-panel">
+      <div class="canvas-frame">
+        <canvas id="game" width="720" height="720" aria-label="เกม Worm Arena"></canvas>
+
+        <div class="floating-badges">
+          <div class="badge">
+            <span>Alive Bots</span>
+            <strong id="alive-bots">6</strong>
+          </div>
+          <div class="badge">
+            <span>Food</span>
+            <strong id="food-count">45</strong>
+          </div>
+        </div>
+
+        <div class="overlay" id="overlay">
+          <div class="overlay-card">
+            <p class="overlay-kicker" id="overlay-kicker">Arena Ready</p>
+            <h2 id="overlay-title">เริ่มล่าคะแนน</h2>
+            <p id="overlay-text">
+              ใช้ WASD, ปุ่มลูกศร, ปุ่มสัมผัส หรือปัดนิ้วบนสนามเพื่อคุมหนอนของคุณ
+            </p>
+            <div class="overlay-features">
+              <span>สนามใหญ่กว่าเดิม</span>
+              <span>บอทหลายตัว</span>
+              <span>อาหารกระจายทั้งแผนที่</span>
+            </div>
+            <button id="start-button" type="button">เริ่มเกม</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="instructions">
+        <div class="mini-panel">
+          <h3>วิธีเล่น</h3>
+          <ul>
+            <li>กินอาหารสีสว่างเพื่อเพิ่มความยาวและคะแนน</li>
+            <li>กล้องจะตามหัวหนอนของคุณตลอดเวลา</li>
+            <li>ชนกำแพง ชนตัวเอง หรือชนลำตัวหนอนตัวอื่น เกมจบทันที</li>
+            <li>ถ้าบอทตาย มันจะทิ้งอาหารไว้ให้เก็บต่อ</li>
+          </ul>
+        </div>
+
+        <div class="mini-panel">
+          <h3>ควบคุม</h3>
+          <div class="chip-row">
+            <span class="chip">WASD</span>
+            <span class="chip">Arrow Keys</span>
+            <span class="chip">Swipe</span>
+          </div>
+          <p class="helper-text">บนมือถือคุณแตะปุ่มทิศทางหรือปัดบนฉากเกมก็ได้</p>
+        </div>
+
+        <div class="touch-controls">
+          <button class="touch-btn" data-dir="up" type="button">▲</button>
+          <div class="touch-row">
+            <button class="touch-btn" data-dir="left" type="button">◀</button>
+            <button class="touch-btn touch-btn--primary" data-dir="down" type="button">▼</button>
+            <button class="touch-btn" data-dir="right" type="button">▶</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
